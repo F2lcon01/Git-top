@@ -1,0 +1,2035 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub Radar Hub | مرجعك السريع لاكتشاف جديد مشاريع قت هب</title>
+
+  <style>
+    /* ==========================================================================
+       100% Self-Contained Cyber-Glass & Neon Design System (Zero External Deps)
+       ========================================================================== */
+    :root {
+      --bg-obsidian: #06070e;
+      --bg-surface: rgba(15, 19, 36, 0.78);
+      --bg-surface-hover: rgba(22, 27, 50, 0.9);
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --neon-cyan: #00f5d4;
+      --neon-magenta: #ff007f;
+      --neon-violet: #8b5cf6;
+      --neon-gold: #ffb703;
+      --neon-lime: #a3e635;
+      --font-ar: system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-obsidian);
+      color: var(--text-primary);
+      font-family: var(--font-ar);
+      line-height: 1.6;
+    }
+
+    body {
+      background-color: var(--bg-obsidian);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Custom Neon Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #06070e;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, var(--neon-cyan), var(--neon-violet), var(--neon-magenta));
+      border-radius: 9999px;
+    }
+
+    /* Animated Aurora Mesh Background & Cosmic Grid */
+    .aurora-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .aurora-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.45;
+      animation: floatOrb 12s ease-in-out infinite alternate;
+    }
+
+    .orb-1 {
+      width: 520px;
+      height: 520px;
+      top: -140px;
+      right: -100px;
+      background: radial-gradient(circle, rgba(139, 92, 246, 0.55), transparent 70%);
+    }
+
+    .orb-2 {
+      width: 480px;
+      height: 480px;
+      top: 30%;
+      left: -140px;
+      background: radial-gradient(circle, rgba(0, 245, 212, 0.4), transparent 70%);
+      animation-delay: -4s;
+    }
+
+    .orb-3 {
+      width: 540px;
+      height: 540px;
+      bottom: -160px;
+      right: 20%;
+      background: radial-gradient(circle, rgba(255, 0, 127, 0.38), transparent 70%);
+      animation-delay: -8s;
+    }
+
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(35px, -30px) scale(1.1); }
+    }
+
+    .cosmic-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 46px 46px;
+    }
+
+    #starfield-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Layout Container */
+    .app-container {
+      position: relative;
+      z-index: 10;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 5rem;
+    }
+
+    /* Top Utility Bar */
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      background: rgba(13, 16, 33, 0.75);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 1.25rem;
+      padding: 0.75rem 1.25rem;
+      margin-bottom: 2.25rem;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    .status-group {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .live-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--neon-cyan);
+      box-shadow: 0 0 12px var(--neon-cyan);
+      animation: pulseDot 2s infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.65; }
+    }
+
+    .brand-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .brand-title span {
+      color: var(--neon-cyan);
+      font-family: var(--font-mono);
+    }
+
+    .stat-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 0.25rem 0.75rem;
+      border-radius: 9999px;
+    }
+
+    .stat-chip strong {
+      color: var(--neon-gold);
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+    }
+
+    .controls-group {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .kbd-hints {
+      display: none;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: rgba(0, 0, 0, 0.4);
+      padding: 0.35rem 0.75rem;
+      border-radius: 0.75rem;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    @media (min-width: 1100px) {
+      .kbd-hints { display: flex; }
+    }
+
+    kbd {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.1rem 0.4rem;
+      border-radius: 0.35rem;
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--neon-cyan);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      border: none;
+      border-radius: 0.85rem;
+      font-family: var(--font-ar);
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, filter 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px) scale(1.02);
+      filter: brightness(1.08);
+    }
+
+    .btn:active {
+      transform: translateY(1px) scale(0.97);
+    }
+
+    /* تثبيت عبارة "اكتشف" وروابط/شارات الاستكشاف على سطح المكتب وداخل iframe ومنع الوميض المتكرر */
+    .discover-badge,
+    .discover-btn,
+    .discover-text,
+    [data-discover],
+    [data-discover-label] {
+      animation: none !important;
+      transition: transform 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease !important;
+      opacity: 1 !important;
+      filter: none !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      will-change: transform;
+      transform: translateZ(0);
+    }
+
+    .discover-badge:hover,
+    .discover-btn:hover,
+    .discover-text:hover,
+    [data-discover]:hover,
+    [data-discover-label]:hover {
+      transform: translateY(-2px) translateZ(0) !important;
+      filter: none !important;
+      opacity: 1 !important;
+    }
+
+    .btn-surprise {
+      padding: 0.5rem 0.95rem;
+      font-size: 0.82rem;
+      color: #06070e;
+      background: linear-gradient(135deg, var(--neon-gold), #fbbf24, var(--neon-lime));
+      box-shadow: 0 6px 20px rgba(255, 183, 3, 0.3);
+    }
+
+    .btn-glass {
+      padding: 0.5rem 0.85rem;
+      font-size: 0.82rem;
+      color: var(--text-primary);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    /* Hero Section */
+    .hero-section {
+      text-align: center;
+      max-width: 860px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--neon-cyan);
+      background: linear-gradient(90deg, rgba(0, 245, 212, 0.14), rgba(139, 92, 246, 0.18), rgba(255, 0, 127, 0.14));
+      border: 1px solid rgba(0, 245, 212, 0.35);
+      margin-bottom: 1.25rem;
+      box-shadow: 0 0 24px rgba(0, 245, 212, 0.15);
+    }
+
+    .hero-title {
+      font-size: clamp(1.85rem, 4.5vw, 3.35rem);
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+      letter-spacing: -0.01em;
+    }
+
+    .holo-gradient {
+      font-family: var(--font-mono);
+      background: linear-gradient(135deg, var(--neon-cyan) 0%, var(--neon-violet) 35%, var(--neon-magenta) 70%, var(--neon-gold) 100%);
+      background-size: 240% 240%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shiftGradient 5s ease infinite;
+    }
+
+    @keyframes shiftGradient {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .hero-subtitle {
+      font-size: clamp(0.95rem, 1.8vw, 1.12rem);
+      color: var(--text-secondary);
+      max-width: 680px;
+      margin: 0 auto 1.85rem;
+    }
+
+    /* Search Bar */
+    .search-wrapper {
+      position: relative;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .search-glow {
+      position: absolute;
+      inset: -2px;
+      border-radius: 1.15rem;
+      background: linear-gradient(90deg, var(--neon-cyan), var(--neon-violet), var(--neon-magenta));
+      opacity: 0.45;
+      filter: blur(8px);
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+    }
+
+    .search-wrapper:focus-within .search-glow {
+      opacity: 0.85;
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+      background: #0c0f20;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 1.1rem;
+      padding: 0.8rem 1rem;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    .search-icon {
+      width: 20px;
+      height: 20px;
+      color: var(--neon-cyan);
+      margin-left: 0.75rem;
+      flex-shrink: 0;
+    }
+
+    .search-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text-primary);
+      font-family: var(--font-ar);
+      font-size: 0.98rem;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .clear-btn {
+      display: none;
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--text-primary);
+      border: none;
+      border-radius: 0.6rem;
+      padding: 0.25rem 0.65rem;
+      font-family: var(--font-ar);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-right: 0.5rem;
+    }
+
+    .clear-btn.visible {
+      display: inline-block;
+    }
+
+    /* Category Pills */
+    .category-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .tab-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.55rem 1rem;
+      border-radius: 1rem;
+      font-family: var(--font-ar);
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+      background: rgba(15, 19, 36, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .tab-pill:hover {
+      background: rgba(30, 36, 66, 0.85);
+      border-color: rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+    }
+
+    .tab-pill.active {
+      background: linear-gradient(135deg, rgba(0, 245, 212, 0.22), rgba(139, 92, 246, 0.32));
+      border-color: var(--neon-cyan);
+      color: #ffffff;
+      box-shadow: 0 0 22px rgba(0, 245, 212, 0.3);
+      transform: translateY(-2px);
+    }
+
+    .tab-count {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      padding: 0.1rem 0.5rem;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-secondary);
+    }
+
+    .tab-pill.active .tab-count {
+      background: var(--neon-cyan);
+      color: #06070e;
+      font-weight: 900;
+    }
+
+    /* Sub-toolbar (Visible Count + Favorites + Batch Open) */
+    .sub-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+      padding: 0 0.25rem;
+    }
+
+    .visible-info {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      font-weight: 700;
+    }
+
+    .visible-badge {
+      font-family: var(--font-mono);
+      font-weight: 900;
+      color: var(--neon-cyan);
+      background: rgba(0, 245, 212, 0.12);
+      border: 1px solid rgba(0, 245, 212, 0.35);
+      padding: 0.15rem 0.65rem;
+      border-radius: 0.6rem;
+    }
+
+    .sub-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .btn-fav-filter {
+      padding: 0.45rem 0.9rem;
+      font-size: 0.82rem;
+      color: #fcd34d;
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+
+    .btn-fav-filter.active {
+      background: rgba(251, 191, 36, 0.28);
+      border-color: #fbbf24;
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.3);
+    }
+
+    .fav-count-pill {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      background: rgba(251, 191, 36, 0.22);
+      padding: 0.05rem 0.45rem;
+      border-radius: 9999px;
+    }
+
+    /* Bento Cards Grid - 100% Immediately Visible (opacity: 1) */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 1.35rem;
+    }
+
+    @media (min-width: 720px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1080px) {
+      .cards-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    /* Cyber-Glass Card */
+    .radar-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--bg-surface);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      border-radius: 1.4rem;
+      padding: 1.4rem;
+      opacity: 1;
+      overflow: hidden;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    .radar-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        var(--card-glow, rgba(0, 245, 212, 0.16)),
+        transparent 65%
+      );
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .radar-card:hover::before {
+      opacity: 1;
+    }
+
+    .radar-card:hover {
+      border-color: var(--card-border, rgba(0, 245, 212, 0.55));
+      box-shadow: 0 20px 42px -14px rgba(0, 0, 0, 0.8), 0 0 26px -6px var(--card-shadow, rgba(0, 245, 212, 0.28));
+    }
+
+    .radar-card.archived-card {
+      border-color: rgba(245, 158, 11, 0.38);
+      background: rgba(34, 22, 10, 0.72);
+    }
+
+    .card-body-layer,
+    .card-footer-layer {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Card Header */
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .card-icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      flex-shrink: 0;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: linear-gradient(135deg, var(--card-icon-tint, rgba(0, 245, 212, 0.2)), rgba(15, 23, 42, 0.85));
+    }
+
+    .card-badges-row {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.25rem 0.7rem;
+      border-radius: 9999px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      border: 1px solid;
+      line-height: 1.3;
+    }
+
+    .badge-cyan { background: rgba(0, 245, 212, 0.14); color: #00f5d4; border-color: rgba(0, 245, 212, 0.35); }
+    .badge-magenta { background: rgba(255, 0, 127, 0.15); color: #f9a8d4; border-color: rgba(255, 0, 127, 0.38); }
+    .badge-violet { background: rgba(139, 92, 246, 0.2); color: #ddd6fe; border-color: rgba(139, 92, 246, 0.42); }
+    .badge-gold { background: rgba(255, 183, 3, 0.15); color: #fcd34d; border-color: rgba(255, 183, 3, 0.38); }
+    .badge-lime { background: rgba(163, 230, 53, 0.15); color: #bef264; border-color: rgba(163, 230, 53, 0.38); }
+    .badge-warn { background: rgba(245, 158, 11, 0.22); color: #fde68a; border-color: rgba(245, 158, 11, 0.55); }
+
+    .fav-star-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .fav-star-btn:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fcd34d;
+      transform: scale(1.1);
+    }
+
+    .fav-star-btn.is-fav {
+      background: rgba(251, 191, 36, 0.22);
+      border-color: #fbbf24;
+      color: #fcd34d;
+      box-shadow: 0 0 14px rgba(251, 191, 36, 0.35);
+    }
+
+    /* Card Titles & Slug */
+    .card-titles {
+      margin-bottom: 0.75rem;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .card-title-ar {
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: #ffffff;
+    }
+
+    .card-title-en {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      direction: ltr;
+    }
+
+    .repo-slug-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 0.45rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 0.55rem;
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      direction: ltr;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .repo-slug-btn:hover {
+      border-color: var(--neon-cyan);
+      color: var(--neon-cyan);
+      background: rgba(0, 245, 212, 0.08);
+    }
+
+    .card-desc {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+      line-height: 1.65;
+    }
+
+    .tags-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .tag-chip {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.15rem 0.55rem;
+      border-radius: 0.45rem;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-secondary);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    /* Card Footer Actions */
+    .card-footer-layer {
+      padding-top: 0.85rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .btn-launch {
+      width: 100%;
+      padding: 0.68rem 1rem;
+      font-size: 0.88rem;
+      font-weight: 900;
+      color: #06070e;
+      border-radius: 0.85rem;
+    }
+
+    .btn-launch.archived-btn {
+      background: rgba(245, 158, 11, 0.22);
+      color: #fde68a;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+
+    .secondary-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.55rem;
+    }
+
+    .btn-sub {
+      flex: 1;
+      padding: 0.45rem 0.65rem;
+      font-size: 0.76rem;
+      border-radius: 0.7rem;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--text-primary);
+    }
+
+    .btn-sub:hover {
+      background: rgba(255, 255, 255, 0.13);
+    }
+
+    .btn-clone {
+      color: var(--neon-cyan);
+      background: rgba(15, 23, 42, 0.85);
+    }
+
+    /* Empty State */
+    .empty-state {
+      display: none;
+      text-align: center;
+      max-width: 480px;
+      margin: 2rem auto;
+      padding: 3rem 1.5rem;
+      background: rgba(15, 19, 36, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 1.5rem;
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    /* Footer */
+    .app-footer {
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    .app-footer span.hl {
+      color: var(--neon-cyan);
+      font-weight: 800;
+    }
+
+    /* Particle Burst Sparkles */
+    .sparkle-dot {
+      position: fixed;
+      pointer-events: none;
+      border-radius: 50%;
+      z-index: 9999;
+      animation: sparkleFly 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes sparkleFly {
+      0% { opacity: 1; transform: translate(0, 0) scale(1); }
+      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0); }
+    }
+
+    /* Toast Notifications */
+    .toast-container {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 1.25rem;
+      z-index: 9990;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      max-width: calc(100vw - 2.5rem);
+      width: 360px;
+      pointer-events: none;
+    }
+
+    .toast-item {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: rgba(13, 17, 36, 0.96);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(0, 245, 212, 0.45);
+      border-radius: 1rem;
+      padding: 0.75rem 1rem;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.7);
+      animation: slideToast 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes slideToast {
+      0% { opacity: 0; transform: translateY(20px) scale(0.92); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Aurora & Starfield Layers -->
+  <div class="aurora-bg">
+    <div class="aurora-orb orb-1"></div>
+    <div class="aurora-orb orb-2"></div>
+    <div class="aurora-orb orb-3"></div>
+  </div>
+  <div class="cosmic-grid"></div>
+  <canvas id="starfield-canvas"></canvas>
+
+  <!-- Main Content Container -->
+  <div class="app-container">
+
+    <!-- Top Utility Bar -->
+    <header class="top-bar">
+      <div class="status-group">
+        <span class="live-dot"></span>
+        <span class="brand-title">بوابة استكشاف <span>GitHub</span> التفاعلية</span>
+        <span class="stat-chip">
+          <strong id="total-resources-badge">27</strong>
+          <span>أداة ومشروع جاهز للانطلاق</span>
+        </span>
+      </div>
+
+      <div class="controls-group">
+        <div class="kbd-hints">
+          <span>بحث:</span> <kbd>/</kbd>
+          <span>|</span>
+          <span>عشوائي:</span> <kbd>R</kbd>
+          <span>|</span>
+          <span>الأقسام:</span> <kbd>1-6</kbd>
+        </div>
+
+        <button id="random-launch-btn" type="button" class="btn btn-surprise" title="افتح موقعاً أو مشروعاً رائجاً بشكل عشوائي (اختصار R)">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 12c0-1.232-.046-2.453-.138-3.662a4.006 4.006 0 00-3.7-3.7 48.678 48.678 0 00-7.324 0 4.006 4.006 0 00-3.7 3.7c-.017.22-.032.441-.046.662M19.5 12l3-3m-3 3l-3-3m-12 3c0 1.232.046 2.453.138 3.662a4.006 4.006 0 003.7 3.7 48.656 48.656 0 007.324 0 4.006 4.006 0 003.7-3.7c.017-.22.032-.441.046-.662M4.5 12l3 3m-3-3l-3 3" />
+          </svg>
+          <span>مفاجأة اليوم!</span>
+        </button>
+
+        <button id="sound-toggle-btn" type="button" class="btn btn-glass" title="تفعيل أو كتم المؤثرات الصوتية">
+          <span id="sound-icon">🔊</span>
+          <span id="sound-label">الصوت مفعل</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+      <div class="hero-pill discover-badge" data-discover="true">
+        <span>⚡</span>
+        <span class="discover-text" data-discover-label="true">اكتشف أحدث المصادر المفتوحة والترند التقني</span>
+      </div>
+
+      <h1 class="hero-title">
+        <span class="discover-text" data-discover-label="true">اكتشف</span> أحدث مشاريع <span class="holo-gradient">GitHub</span>
+        <br />
+        والأدوات الأكثر نجوماً بلمسة واحدة
+      </h1>
+
+      <p class="hero-subtitle">
+        مرجعك البصري الموحّد لمتابعة المستودعات الصاعدة، لوحات التحليل التفاعلية، أدوات الطرفية، وأفضل النشرات البريدية التقنية في مكان واحد فائق السرعة.
+      </p>
+
+      <!-- Live Search Box -->
+      <div class="search-wrapper">
+        <div class="search-glow"></div>
+        <div class="search-box">
+          <svg class="search-icon" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+          </svg>
+          <input
+            id="search-input"
+            class="search-input"
+            type="text"
+            placeholder="ابحث بالاسم، الوصف، التقنية (مثل: Stardust, React, ذكاء اصطناعي, طرفية)..."
+            autocomplete="off"
+          />
+          <button id="clear-search-btn" type="button" class="clear-btn">مسح</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category Tabs -->
+    <nav class="category-bar" id="category-tabs" aria-label="تصنيفات المواقع"></nav>
+
+    <!-- Sub Toolbar -->
+    <div class="sub-toolbar">
+      <div class="visible-info">
+        <span>المعروض حالياً:</span>
+        <span id="visible-count" class="visible-badge">27</span>
+        <span>مصدر</span>
+      </div>
+
+      <div class="sub-actions">
+        <button id="favorites-filter-btn" type="button" class="btn btn-fav-filter" title="عرض المواقع المفضلة في هذه الجلسة">
+          <span id="fav-filter-icon">☆</span>
+          <span>المفضلة</span>
+          <span id="favorites-count-badge" class="fav-count-pill">0</span>
+        </button>
+
+        <button id="launch-category-btn" type="button" class="btn btn-glass" title="فتح أول 3 مواقع في القسم الحالي في تبويبات جديدة">
+          <span>🚀</span>
+          <span>فتح أبرز 3 روابط في القسم</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Bento Grid -->
+    <main id="cards-grid" class="cards-grid"></main>
+
+    <!-- Empty Search State -->
+    <div id="empty-state" class="empty-state">
+      <div style="font-size: 3rem; margin-bottom: 0.75rem;">🔭</div>
+      <h3 style="font-size: 1.25rem; font-weight: 900; margin-bottom: 0.5rem;">لم نجد نتائج مطابقة لبحثك</h3>
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem;">
+        جرّب البحث بكلمات أبسط أو استعرض جميع الأقسام المتاحة.
+      </p>
+      <button id="reset-filters-btn" type="button" class="btn btn-surprise" style="padding: 0.65rem 1.4rem;">
+        عرض جميع المواقع والمشاريع
+      </button>
+    </div>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <p style="margin-bottom: 0.35rem;">
+        صُمم ليكون مرجعك البصري السريع لمتابعة <span class="hl">GitHub Trending</span> وأفضل مشاريع المصادر المفتوحة.
+      </p>
+      <p style="font-size: 0.76rem;">
+        تلميح: اضغط على اسم أي مستودع (<span style="font-family: var(--font-mono);">owner/repo</span>) لنسخه فوراً، أو استخدم زر <span style="font-family: var(--font-mono);">git clone</span> للنسخ السريع إلى الطرفية.
+      </p>
+    </footer>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ==========================================================================
+       100% Pure Vanilla JS Application Logic (Zero External Deps, Zero Storage APIs)
+       ========================================================================== -->
+  <script>
+    // 1. All 27 Curated Open-Source & GitHub Discovery Platforms
+    const RESOURCES = [
+      // --- Category 1: منصات الترند والترتيب العام (7) ---
+      {
+        id: 'github-trending',
+        category: 'official',
+        categoryLabel: 'منصات الترند والترتيب العام',
+        titleAr: 'ترند قت هب الرسمي',
+        titleEn: 'GitHub Trending',
+        repoSlug: null,
+        url: 'https://github.com/trending',
+        repoUrl: null,
+        badge: 'المرجع الرسمي',
+        badgeClass: 'badge-cyan',
+        accentHex: '#00f5d4',
+        icon: '🔥',
+        description: 'الصفحة الرسمية في قت هب لعرض المستودعات والمطورين الأكثر رواجاً اليوم، أو هذا الأسبوع، أو هذا الشهر، مع فلترة دقيقة حسب لغة البرمجة.',
+        tags: ['رسمي', 'يومي', 'لغات البرمجة', 'Trending'],
+      },
+      {
+        id: 'trendshift',
+        category: 'official',
+        categoryLabel: 'منصات الترند والترتيب العام',
+        titleAr: 'تريند شيفت',
+        titleEn: 'Trendshift',
+        repoSlug: null,
+        url: 'https://trendshift.io',
+        repoUrl: null,
+        badge: 'تصنيف ذكي بالوسوم',
+        badgeClass: 'badge-magenta',
+        accentHex: '#ff007f',
+        icon: '⚡',
+        description: 'بديل بصري ومنظم لـ GitHub Trending يعرض المستودعات الصاعدة يومياً ويصنفها بوسوم واضحة مثل وكلاء الذكاء الاصطناعي، واجهات المستخدم، والحماية.',
+        tags: ['ذكاء اصطناعي', 'وسوم', 'بديل بصري', 'AI Agents'],
+      },
+      {
+        id: 'github-explore',
+        category: 'official',
+        categoryLabel: 'منصات الترند والترتيب العام',
+        titleAr: 'استكشاف قت هب',
+        titleEn: 'GitHub Explore',
+        repoSlug: null,
+        url: 'https://github.com/explore',
+        repoUrl: null,
+        badge: 'توصيات مخصصة',
+        badgeClass: 'badge-violet',
+        accentHex: '#8b5cf6',
+        icon: '🧭',
+        description: 'صفحة الاستكشاف الرسمية في قت هب؛ تعرض مجموعات منسقة، ومواضيع رائجة، وتوصيات مخصصة بناءً على اهتماماتك والمستودعات التي تتابعها.',
+        tags: ['توصيات', 'مجموعات', 'استكشاف', 'Explore'],
+      },
+      {
+        id: 'oss-charts',
+        category: 'official',
+        categoryLabel: 'منصات الترند والترتيب العام',
+        titleAr: 'لوحة ترتيب النجوم',
+        titleEn: 'OSS Charts',
+        repoSlug: null,
+        url: 'https://githublb.vercel.app',
+        repoUrl: null,
+        badge: 'الأكثر نجوماً عالمياً',
+        badgeClass: 'badge-gold',
+        accentHex: '#ffb703',
+        icon: '🏆',
+        description: 'لوحة ترتيب شاملة تعرض أكثر المستودعات نجوماً على قت هب بشكل عام، مع مقارنة عدد النجوم الجديد ومقدار التقدم أو التراجع في الترتيب.',
+        tags: ['ترتيب', 'نجوم', 'إحصائيات', 'Leaderboard'],
+      },
+      {
+        id: 'gitstar-ranking',
+        category: 'official',
+        categoryLabel: 'منصات الترند والترتيب العام',
+        titleAr: 'تصنيف قت ستار العالمي',
+        titleEn: 'Gitstar Ranking',
+        repoSlug: null,
+        url: 'https://gitstar-ranking.com',
+        repoUrl: null,
+        badge: 'أفضل 1000 مستودع ومطور',
+        badgeClass: 'badge-gold',
+        accentHex: '#ffb703',
+        icon: '🥇',
+        description: 'يعرض ترتيب أفضل 1000 مستودع ومطور ومنظمة على قت هب حسب إجمالي النجوم، مع إمكانية البحث عن أي حساب لمعرفة ترتيبه العالمي الدقيق.',
+        tags: ['Top 1000', 'مطورون', 'منظمات', 'Ranking'],
+      },
+      {
+        id: 'evanli-ranking',
+        category: 'official',
+        categoryLabel: 'منصات الترند والترتيب العام',
+        titleAr: 'تصنيف إيفان لي اليومي',
+        titleEn: 'EvanLi GitHub Ranking',
+        repoSlug: 'EvanLi/Github-Ranking',
+        url: 'https://github.com/EvanLi/Github-Ranking',
+        repoUrl: 'https://github.com/EvanLi/Github-Ranking',
+        badge: 'تحديث يومي لـ Top 100',
+        badgeClass: 'badge-cyan',
+        accentHex: '#00f5d4',
+        icon: '📋',
+        description: 'مستودع مرجعي يتم تحديثه تلقائياً كل يوم بقوائم Top 100 لأكثر المشاريع نجوماً وتفرعاً (Forks) لكل لغة برمجة على حدة.',
+        tags: ['Top 100', 'تحديث يومي', 'لغات البرمجة', 'Forks'],
+      },
+      {
+        id: 'reporanker',
+        category: 'official',
+        categoryLabel: 'منصات الترند والترتيب العام',
+        titleAr: 'ريبو رانكر الأسبوعي',
+        titleEn: 'RepoRanker',
+        repoSlug: null,
+        url: 'https://reporanker.com',
+        repoUrl: null,
+        badge: 'صاعد خلال 7 أيام',
+        badgeClass: 'badge-lime',
+        accentHex: '#a3e635',
+        icon: '🚀',
+        description: 'منصة ترصد وتصنف المشاريع الصاعدة خلال آخر 7 أيام بدقة عالية حسب لغة البرمجة والتخصص التقني لاكتشاف الجواهر الصاعدة مبكراً.',
+        tags: ['7 أيام', 'تصنيف', 'صاعد', 'RepoRanker'],
+      },
+
+      // --- Category 2: واجهات بصرية وتفاعلية بديلة (6) ---
+      {
+        id: 'stardust',
+        category: 'visual',
+        categoryLabel: 'واجهات بصرية وتفاعلية بديلة',
+        titleAr: 'ستار دست (واجهة شبكية سينمائية)',
+        titleEn: 'Stardust',
+        repoSlug: 'kanywst/stardust',
+        url: 'https://kanywst.github.io/stardust',
+        repoUrl: 'https://github.com/kanywst/stardust',
+        badge: 'الأجمل بصرياً ✨',
+        badgeClass: 'badge-cyan',
+        accentHex: '#00f5d4',
+        icon: '🌌',
+        description: 'مبني بـ React 19 و Tailwind CSS v4 مع حركات سلسة؛ يستبدل القوائم بشبكة بصرية تراقب أكثر المشاريع نجوماً عبر 10 لغات في شاشة واحدة مع وضع التركيز السينمائي لأفضل 100 مشروع.',
+        tags: ['React 19', 'Tailwind v4', 'شبكة بصرية', 'Deep Focus'],
+      },
+      {
+        id: 'gitradar',
+        category: 'visual',
+        categoryLabel: 'واجهات بصرية وتفاعلية بديلة',
+        titleAr: 'قت رادار (بدون تكرار)',
+        titleEn: 'GitRadar',
+        repoSlug: 'quantavil/gitradar',
+        url: 'https://gitradar.vercel.app',
+        repoUrl: 'https://github.com/quantavil/gitradar',
+        badge: 'بدون تكرار المشاريع',
+        badgeClass: 'badge-lime',
+        accentHex: '#a3e635',
+        icon: '📡',
+        description: 'تطبيق ويب فائق السرعة مبني بـ Svelte لاستكشاف المشاريع الرائجة بواجهة نظيفة، مع ميزة ذكية تمنع تكرار المشاريع التي سبق وأن شاهدتها سابقاً.',
+        tags: ['Svelte', 'بدون تكرار', 'فائق السرعة', 'GitRadar'],
+      },
+      {
+        id: 'browse-trendshift',
+        category: 'visual',
+        categoryLabel: 'واجهات بصرية وتفاعلية بديلة',
+        titleAr: 'متصفح تريند شيفت الذكي',
+        titleEn: 'browse-trendshift',
+        repoSlug: 'joseph-kang777/browse-trendshift',
+        url: 'https://github.com/joseph-kang777/browse-trendshift',
+        repoUrl: 'https://github.com/joseph-kang777/browse-trendshift',
+        badge: 'بحث دلالي بالذكاء الاصطناعي',
+        badgeClass: 'badge-magenta',
+        accentHex: '#ff007f',
+        icon: '🧠',
+        description: 'واجهة تفاعلية حديثة مبنية على بيانات Trendshift تتيح البحث الدلالي (Semantic Search) بالذكاء الاصطناعي واكتشاف المشاريع المتشابهة في الفكرة ببطاقات منظمة.',
+        tags: ['Semantic Search', 'ذكاء اصطناعي', 'بطاقات', 'AI'],
+      },
+      {
+        id: 'trending-repo-dashboard',
+        category: 'visual',
+        categoryLabel: 'واجهات بصرية وتفاعلية بديلة',
+        titleAr: 'لوحة تحكم ترند قت هب',
+        titleEn: 'GitHub Trending Dashboard',
+        repoSlug: 'SahirVhora/trending-repo',
+        url: 'https://github.com/SahirVhora/trending-repo',
+        repoUrl: 'https://github.com/SahirVhora/trending-repo',
+        badge: 'رسوم بيانية + CSV',
+        badgeClass: 'badge-violet',
+        accentHex: '#8b5cf6',
+        icon: '📊',
+        description: 'لوحة تحكم تفاعلية تدعم الوضع الداكن والفاتح، وتوفر بحثاً فورياً، ورسوماً بيانية تفاعلية لنمو المشاريع، وإمكانية الفرز والتصدير المباشر إلى CSV.',
+        tags: ['لوحة تحكم', 'رسوم بيانية', 'تصدير CSV', 'Dashboard'],
+      },
+      {
+        id: 'ohnicerepo',
+        category: 'visual',
+        categoryLabel: 'واجهات بصرية وتفاعلية بديلة',
+        titleAr: 'أوه نايس ريبو (المستودعات الوليدة)',
+        titleEn: 'OhNiceRepo',
+        repoSlug: null,
+        url: 'https://ohnicerepo.com',
+        repoUrl: null,
+        badge: 'مشاريع جديدة كلياً',
+        badgeClass: 'badge-magenta',
+        accentHex: '#ff007f',
+        icon: '💎',
+        description: 'متخصص في اكتشاف المستودعات الجديدة كلياً التي أُنشئت مؤخراً وحققت قفزة سريعة في النجوم، بعيداً عن المشاريع القديمة المسيطرة على قوائم الترند.',
+        tags: ['مستودعات جديدة', 'اكتشاف مبكر', 'قفزة نجوم', 'Fresh'],
+      },
+      {
+        id: 'github-trending-explorer',
+        category: 'visual',
+        categoryLabel: 'واجهات بصرية وتفاعلية بديلة',
+        titleAr: 'مستكشف ترند قت هب',
+        titleEn: 'GitHub Trending Explorer',
+        repoSlug: null,
+        url: 'https://github-trending-explorer.vercel.app',
+        repoUrl: null,
+        badge: 'واجهة سريعة + مفضلة',
+        badgeClass: 'badge-cyan',
+        accentHex: '#00f5d4',
+        icon: '🔭',
+        description: 'واجهة نظيفة وسريعة جداً لاستعراض المشاريع الرائجة مع أدوات متقدمة للفلترة والفرز وحفظ المشاريع في قائمة المفضلة للرجوع إليها لاحقاً.',
+        tags: ['فلترة', 'فرز', 'مفضلة', 'Explorer'],
+      },
+
+      // --- Category 3: أدلة البدائل والمشاريع المختارة (6) ---
+      {
+        id: 'oss-gallery',
+        category: 'directories',
+        categoryLabel: 'أدلة البدائل والمشاريع المختارة',
+        titleAr: 'معرض المصادر المفتوحة',
+        titleEn: 'OSS Gallery',
+        repoSlug: null,
+        url: 'https://oss.gallery',
+        repoUrl: null,
+        badge: 'تصميم بصري راقٍ',
+        badgeClass: 'badge-cyan',
+        accentHex: '#00f5d4',
+        icon: '🖼️',
+        description: 'معرض بصري أنيق لأفضل المشاريع مفتوحة المصدر المختارة بعناية من المجتمع، يعرض كل مشروع مع لقطات شاشة وإحصائيات النجوم والمساهمين.',
+        tags: ['معرض بصري', 'مشاريع مختارة', 'مجتمع', 'OSS Gallery'],
+      },
+      {
+        id: 'openalternative',
+        category: 'directories',
+        categoryLabel: 'أدلة البدائل والمشاريع المختارة',
+        titleAr: 'البديل المفتوح',
+        titleEn: 'OpenAlternative',
+        repoSlug: null,
+        url: 'https://openalternative.co',
+        repoUrl: null,
+        badge: 'مؤشر صحة المستودع',
+        badgeClass: 'badge-lime',
+        accentHex: '#a3e635',
+        icon: '♻️',
+        description: 'دليل شامل للبدائل مفتوحة المصدر للبرامج التجارية الشهيرة، مرتبة تلقائياً حسب نشاط التطوير على قت هب وصحة المستودع وتكرار التحديثات.',
+        tags: ['بدائل مفتوحة', 'صحة المستودع', 'برامج', 'SaaS'],
+      },
+      {
+        id: 'opensourcealternative-to',
+        category: 'directories',
+        categoryLabel: 'أدلة البدائل والمشاريع المختارة',
+        titleAr: 'دليل البدائل ذاتية الاستضافة',
+        titleEn: 'OpenSourceAlternative.to',
+        repoSlug: null,
+        url: 'https://opensourcealternative.to',
+        repoUrl: null,
+        badge: 'Self-Hosted + إحصائيات',
+        badgeClass: 'badge-violet',
+        accentHex: '#8b5cf6',
+        icon: '🖥️',
+        description: 'دليل منظم للبدائل مفتوحة المصدر القابلة للاستضافة الذاتية (Self-Hosted) مع إحصائيات حية للنجوم والتراخيص وروابط المستودعات المباشرة.',
+        tags: ['Self-Hosted', 'استضافة ذاتية', 'بدائل', 'تراخيص'],
+      },
+      {
+        id: 'best-of-js',
+        category: 'directories',
+        categoryLabel: 'أدلة البدائل والمشاريع المختارة',
+        titleAr: 'الأفضل في جافاسكربت والويب',
+        titleEn: 'Best of JS',
+        repoSlug: null,
+        url: 'https://bestofjs.org',
+        repoUrl: null,
+        badge: 'تتبع يومي للويب و JS',
+        badgeClass: 'badge-gold',
+        accentHex: '#ffb703',
+        icon: '🟨',
+        description: 'منصة متخصصة في التتبع اليومي لأفضل وأحدث مشاريع ومكتبات JavaScript و TypeScript و React وتقنيات تطوير الويب الحديثة.',
+        tags: ['JavaScript', 'TypeScript', 'تطوير الويب', 'Best of JS'],
+      },
+      {
+        id: 'libhunt',
+        category: 'directories',
+        categoryLabel: 'أدلة البدائل والمشاريع المختارة',
+        titleAr: 'موسوعة ومقارنة المكتبات',
+        titleEn: 'LibHunt',
+        repoSlug: null,
+        url: 'https://libhunt.com',
+        repoUrl: null,
+        badge: '+512 ألف مكتبة ومشروع',
+        badgeClass: 'badge-magenta',
+        accentHex: '#ff007f',
+        icon: '⚖️',
+        description: 'محرك ضخم يتتبع أكثر من 512 ألف مكتبة ومشروع مفتوح المصدر عبر مختلف اللغات، مع ميزة المقارنة المباشرة بين أي مكتبتين وتقييم شعبيتهما.',
+        tags: ['مقارنة مكتبات', '512K مشروع', 'تقييم', 'LibHunt'],
+      },
+      {
+        id: 'alternativeto',
+        category: 'directories',
+        categoryLabel: 'أدلة البدائل والمشاريع المختارة',
+        titleAr: 'منصة البدائل المجتمعية',
+        titleEn: 'AlternativeTo',
+        repoSlug: null,
+        url: 'https://alternativeto.net',
+        repoUrl: null,
+        badge: 'تقييمات الملايين',
+        badgeClass: 'badge-cyan',
+        accentHex: '#00f5d4',
+        icon: '🔀',
+        description: 'أكبر منصة مجتمعية لاكتشاف بدائل البرامج والتطبيقات، مع إمكانية الفلترة الفورية لإظهار البدائل مفتوحة المصدر (Open Source) والمجانية فقط.',
+        tags: ['بدائل البرامج', 'مجتمع', 'Open Source', 'تطبيقات'],
+      },
+
+      // --- Category 4: التحليل، الأخبار والمجتمعات (5) ---
+      {
+        id: 'star-history',
+        category: 'analytics',
+        categoryLabel: 'التحليل، الأخبار والمجتمعات',
+        titleAr: 'تاريخ نمو النجوم',
+        titleEn: 'Star History',
+        repoSlug: null,
+        url: 'https://star-history.com',
+        repoUrl: null,
+        badge: 'مقارنة المنحنيات',
+        badgeClass: 'badge-gold',
+        accentHex: '#ffb703',
+        icon: '📈',
+        description: 'يتيح لك رسم ومقارنة منحنى نمو النجوم التاريخي لأي مستودع عبر الزمن لكشف النمو الحقيقي المستمر وتمييزه عن الطفرات الدعائية المؤقتة.',
+        tags: ['تحليل', 'منحنى النجوم', 'مقارنة', 'Charts'],
+      },
+      {
+        id: 'daily-dev',
+        category: 'analytics',
+        categoryLabel: 'التحليل، الأخبار والمجتمعات',
+        titleAr: 'ديلي ديف للمطورين',
+        titleEn: 'daily.dev',
+        repoSlug: null,
+        url: 'https://daily.dev',
+        repoUrl: null,
+        badge: 'خلاصة يومية + إضافة متصفح',
+        badgeClass: 'badge-magenta',
+        accentHex: '#ff007f',
+        icon: '📰',
+        description: 'منصة وامتداد للمتصفح يجمع أحدث أخبار المطورين، وإطلاقات المشاريع الجديدة، ونقاشات المجتمع التقني في خلاصة يومية مخصصة حسب تقنياتك المفضلة.',
+        tags: ['أخبار المطورين', 'امتداد متصفح', 'مجتمع', 'Feed'],
+      },
+      {
+        id: 'show-hn',
+        category: 'analytics',
+        categoryLabel: 'التحليل، الأخبار والمجتمعات',
+        titleAr: 'عروض هاكر نيوز الحصرية',
+        titleEn: 'Show HN',
+        repoSlug: null,
+        url: 'https://news.ycombinator.com/show',
+        repoUrl: null,
+        badge: 'اكتشفها قبل الترند',
+        badgeClass: 'badge-gold',
+        accentHex: '#ffb703',
+        icon: '🚀',
+        description: 'منصة إطلاق المشاريع الجديدة من مجتمع Hacker News حيث يطرح المطورون أدواتهم فور إطلاقها، وغالباً ما تظهر هنا قبل وصولها لقوائم ترند قت هب.',
+        tags: ['إطلاقات جديدة', 'Hacker News', 'مبكر', 'Show HN'],
+      },
+      {
+        id: 'gh-dash',
+        category: 'analytics',
+        categoryLabel: 'التحليل، الأخبار والمجتمعات',
+        titleAr: 'لوحة قت هب داخل الطرفية',
+        titleEn: 'gh-dash',
+        repoSlug: 'dlvhdr/gh-dash',
+        url: 'https://github.com/dlvhdr/gh-dash',
+        repoUrl: 'https://github.com/dlvhdr/gh-dash',
+        badge: 'Terminal UI احترافي',
+        badgeClass: 'badge-lime',
+        accentHex: '#a3e635',
+        icon: '⌨️',
+        description: 'لوحة تحكم تفاعلية احترافية داخل الطرفية (Terminal UI) لمتابعة طلبات السحب (PRs) والمشاكل (Issues) والمستودعات بواجهة أعمدة سريعة بلوحة المفاتيح.',
+        tags: ['طرفية', 'CLI', 'TUI', 'Warp', 'Keyboard'],
+      },
+      {
+        id: 'ossinsight',
+        category: 'analytics',
+        categoryLabel: 'التحليل، الأخبار والمجتمعات',
+        titleAr: 'أو إس إس إنسايت (أرشيف)',
+        titleEn: 'OSSInsight Archive',
+        repoSlug: null,
+        url: 'https://ossinsight.io',
+        repoUrl: null,
+        badge: 'تنبيه: أرشيف للقراءة فقط منذ ديسمبر 2026',
+        badgeClass: 'badge-warn',
+        isArchived: true,
+        accentHex: '#f59e0b',
+        icon: '🏛️',
+        description: 'تنبيه: توقف التحديث المباشر في المنصة وأصبحت أرشيفاً للقراءة فقط منذ ديسمبر 2026، وتظل مرجعاً قيماً لاستعراض التحليلات والبيانات التاريخية السابقة.',
+        tags: ['أرشيف', 'تنبيه', 'بيانات تاريخية', 'Read-Only'],
+      },
+
+      // --- Category 5: النشرات البريدية والقوائم المنسقة (3) ---
+      {
+        id: 'console-dev',
+        category: 'newsletters',
+        categoryLabel: 'النشرات البريدية والقوائم المنسقة',
+        titleAr: 'نشرة كونسول ديف الأسبوعية',
+        titleEn: 'Console.dev',
+        repoSlug: null,
+        url: 'https://console.dev',
+        repoUrl: null,
+        badge: 'نشرة أسبوعية منتقاة',
+        badgeClass: 'badge-violet',
+        accentHex: '#8b5cf6',
+        icon: '💎',
+        description: 'نشرة أسبوعية منتقاة بعناية لأفضل الأدوات والمشاريع الجديدة للمطورين، تقدم مراجعات تقنية مختصرة وموضوعية بعيداً عن الضجيج الإعلاني.',
+        tags: ['نشرة أسبوعية', 'أدوات المطورين', 'مراجعات', 'Console.dev'],
+      },
+      {
+        id: 'tldr-tech',
+        category: 'newsletters',
+        categoryLabel: 'النشرات البريدية والقوائم المنسقة',
+        titleAr: 'ملخص التقنية والمطورين اليومي',
+        titleEn: 'TLDR Tech',
+        repoSlug: null,
+        url: 'https://tldr.tech',
+        repoUrl: null,
+        badge: 'ملخص يومي في 5 دقائق',
+        badgeClass: 'badge-magenta',
+        accentHex: '#ff007f',
+        icon: '📬',
+        description: 'ملخص تقني يومي سريع لأبرز الأخبار، المستودعات الصاعدة، وتطورات البرمجة والذكاء الاصطناعي مصمم للقراءة في 5 دقائق فقط.',
+        tags: ['ملخص يومي', 'نشرة بريدية', 'سريع', 'TLDR'],
+      },
+      {
+        id: 'awesome-lists',
+        category: 'newsletters',
+        categoryLabel: 'النشرات البريدية والقوائم المنسقة',
+        titleAr: 'موسوعة القوائم المنسقة الأم',
+        titleEn: 'Awesome Lists',
+        repoSlug: 'sindresorhus/awesome',
+        url: 'https://github.com/sindresorhus/awesome',
+        repoUrl: 'https://github.com/sindresorhus/awesome',
+        badge: 'الموسوعة الشاملة للمصادر',
+        badgeClass: 'badge-cyan',
+        accentHex: '#00f5d4',
+        icon: '📚',
+        description: 'الموسوعة الأم لأشهر القوائم المنسقة على قت هب في كل مجال تقني وتخصص برمجي، تجمع أفضل المكتبات والأدوات والموارد الموثوقة في مكان واحد.',
+        tags: ['قوائم منسقة', 'موسوعة', 'موارد', 'Awesome'],
+      },
+    ];
+
+    // 2. Category Pills Metadata
+    const CATEGORIES = [
+      { id: 'all', label: 'الكل', icon: '✨' },
+      { id: 'official', label: 'منصات الترند والترتيب العام', icon: '🔥' },
+      { id: 'visual', label: 'واجهات بصرية وتفاعلية بديلة', icon: '🎨' },
+      { id: 'directories', label: 'أدلة البدائل والمشاريع المختارة', icon: '🗂️' },
+      { id: 'analytics', label: 'التحليل، الأخبار والمجتمعات', icon: '📈' },
+      { id: 'newsletters', label: 'النشرات البريدية والقوائم المنسقة', icon: '📬' },
+    ];
+
+    // 3. Pure In-Memory State (Zero localStorage/sessionStorage usage)
+    const appState = {
+      activeCategory: 'all',
+      searchQuery: '',
+      soundEnabled: true,
+      onlyFavorites: false,
+      favorites: new Set(),
+    };
+
+    // 4. Web Audio API Synthesizer for Subtle Futuristic Clicks
+    class SynthAudio {
+      constructor() {
+        this.ctx = null;
+      }
+      ensureContext() {
+        if (!this.ctx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            this.ctx = new AudioContextClass();
+          }
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+      }
+      pop(freq = 580) {
+        if (!appState.soundEnabled) return;
+        try {
+          this.ensureContext();
+          if (!this.ctx) return;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(freq * 1.4, this.ctx.currentTime + 0.08);
+          gain.gain.setValueAtTime(0.07, this.ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.09);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start();
+          osc.stop(this.ctx.currentTime + 0.095);
+        } catch (e) {}
+      }
+      chime() {
+        if (!appState.soundEnabled) return;
+        try {
+          this.ensureContext();
+          if (!this.ctx) return;
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, i) => {
+            const osc = this.ctx.createOscillator();
+            const gain = this.ctx.createGain();
+            osc.type = 'triangle';
+            const t = this.ctx.currentTime + i * 0.045;
+            osc.frequency.setValueAtTime(freq, t);
+            gain.gain.setValueAtTime(0.06, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+            osc.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.22);
+          });
+        } catch (e) {}
+      }
+    }
+
+    const soundEngine = new SynthAudio();
+
+    // 5. Particle Burst Sparkles
+    function burstParticles(x, y, accent = '#00f5d4') {
+      if (typeof x !== 'number' || typeof y !== 'number') return;
+      const palette = [accent, '#00f5d4', '#ff007f', '#8b5cf6', '#ffb703', '#a3e635'];
+      for (let i = 0; i < 16; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'sparkle-dot';
+        const size = Math.random() * 5 + 4;
+        const angle = (Math.PI * 2 * i) / 16 + (Math.random() - 0.5) * 0.35;
+        const dist = Math.random() * 60 + 24;
+        dot.style.width = size + 'px';
+        dot.style.height = size + 'px';
+        dot.style.left = x + 'px';
+        dot.style.top = y + 'px';
+        dot.style.backgroundColor = palette[i % palette.length];
+        dot.style.boxShadow = '0 0 8px ' + palette[i % palette.length];
+        dot.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+        dot.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+        document.body.appendChild(dot);
+        setTimeout(() => dot.remove(), 750);
+      }
+    }
+
+    // 6. Toast Notification Helper
+    function showToast(title, subtitle = '', icon = '✨') {
+      const container = document.getElementById('toast-container');
+      const item = document.createElement('div');
+      item.className = 'toast-item';
+      item.innerHTML = `
+        <div style="font-size: 1.25rem; flex-shrink: 0;">${icon}</div>
+        <div style="min-width: 0; flex: 1;">
+          <div style="font-size: 0.86rem; font-weight: 800; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${title}</div>
+          ${subtitle ? `<div style="font-size: 0.74rem; color: #cbd5e1; font-family: var(--font-mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; direction: ltr; text-align: right; margin-top: 2px;">${subtitle}</div>` : ''}
+        </div>
+      `;
+      container.appendChild(item);
+      setTimeout(() => {
+        item.style.opacity = '0';
+        item.style.transform = 'translateY(12px)';
+        item.style.transition = 'all 0.25s ease';
+        setTimeout(() => item.remove(), 260);
+      }, 2800);
+    }
+
+    // 7. Reliable Clipboard Copy (Works in Sandboxed Iframes)
+    function copyText(text, successTitle, event) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        soundEngine.pop(740);
+        if (event) burstParticles(event.clientX, event.clientY, '#00f5d4');
+        showToast(successTitle, text, '📋');
+      } catch (err) {
+        showToast('تم تحديد النص للنسخ', text, '📋');
+      }
+    }
+
+    // 8. Filtering Logic
+    function getFilteredItems() {
+      const q = appState.searchQuery.trim().toLowerCase();
+      return RESOURCES.filter((item) => {
+        if (appState.onlyFavorites && !appState.favorites.has(item.id)) return false;
+        if (appState.activeCategory !== 'all' && item.category !== appState.activeCategory) return false;
+        if (!q) return true;
+        const searchable = [
+          item.titleAr,
+          item.titleEn,
+          item.repoSlug || '',
+          item.description,
+          item.categoryLabel,
+          item.badge,
+          ...item.tags,
+        ].join(' ').toLowerCase();
+        return searchable.includes(q);
+      });
+    }
+
+    // 9. Render Category Tabs
+    function renderCategoryTabs() {
+      const bar = document.getElementById('category-tabs');
+      bar.innerHTML = '';
+
+      CATEGORIES.forEach((cat, idx) => {
+        const count = cat.id === 'all'
+          ? RESOURCES.length
+          : RESOURCES.filter((r) => r.category === cat.id).length;
+
+        const isActive = appState.activeCategory === cat.id;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tab-pill' + (isActive ? ' active' : '');
+        btn.innerHTML = `
+          <span>${cat.icon}</span>
+          <span>${cat.label}</span>
+          <span class="tab-count">${count}</span>
+        `;
+
+        btn.addEventListener('click', (e) => {
+          appState.activeCategory = cat.id;
+          soundEngine.pop(520 + idx * 45);
+          burstParticles(e.clientX, e.clientY, '#00f5d4');
+          renderCategoryTabs();
+          renderCards();
+        });
+
+        bar.appendChild(btn);
+      });
+    }
+
+    // 10. Render All Cards Immediately
+    function renderCards() {
+      const grid = document.getElementById('cards-grid');
+      const empty = document.getElementById('empty-state');
+      const visibleCount = document.getElementById('visible-count');
+      const favCountBadge = document.getElementById('favorites-count-badge');
+
+      favCountBadge.textContent = appState.favorites.size;
+      const items = getFilteredItems();
+      visibleCount.textContent = items.length;
+
+      if (items.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.add('visible');
+        return;
+      }
+
+      empty.classList.remove('visible');
+      const fragment = document.createDocumentFragment();
+
+      items.forEach((item) => {
+        const card = document.createElement('article');
+        card.className = 'radar-card' + (item.isArchived ? ' archived-card' : '');
+        card.style.setProperty('--card-glow', item.accentHex + '26');
+        card.style.setProperty('--card-border', item.accentHex + '99');
+        card.style.setProperty('--card-shadow', item.accentHex + '45');
+        card.style.setProperty('--card-icon-tint', item.accentHex + '33');
+
+        const isFav = appState.favorites.has(item.id);
+
+        const repoSlugHTML = item.repoSlug
+          ? `
+            <button type="button" class="repo-slug-btn" data-copy-slug="${item.repoSlug}" title="انقر لنسخ اسم المستودع">
+              <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24">
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+              <span>${item.repoSlug}</span>
+            </button>
+          `
+          : '';
+
+        const hasSeparateRepo = item.repoUrl && item.repoUrl !== item.url;
+        const secondaryActionsHTML = item.repoSlug
+          ? `
+            <div class="secondary-actions">
+              ${
+                hasSeparateRepo
+                  ? `<a href="${item.repoUrl}" target="_blank" rel="noopener noreferrer" data-launch-name="${item.titleEn} (GitHub)" data-accent="${item.accentHex}" class="btn btn-sub">
+                      <span>المستودع</span>
+                      <span style="font-family: var(--font-mono); font-size: 0.7rem; opacity: 0.85;">Repo</span>
+                    </a>`
+                  : ''
+              }
+              <button type="button" class="btn btn-sub btn-clone" data-clone-cmd="git clone https://github.com/${item.repoSlug}.git" title="نسخ أمر git clone للتشغيل المحلي">
+                <span style="font-family: var(--font-mono); direction: ltr;">git clone</span>
+                <span>📋</span>
+              </button>
+            </div>
+          `
+          : '';
+
+        const launchStyle = item.isArchived
+          ? ''
+          : `background: linear-gradient(135deg, ${item.accentHex}, #ffffff); box-shadow: 0 8px 20px -6px ${item.accentHex}85;`;
+
+        const discoverAttr = item.titleAr.includes('اكتشف') ? 'data-discover="true"' : '';
+        const discoverClass = item.titleAr.includes('اكتشف') ? 'discover-btn' : '';
+
+        card.innerHTML = `
+          <div class="card-body-layer">
+            <div class="card-top">
+              <div class="card-icon-box">${item.icon}</div>
+              <div class="card-badges-row">
+                <span class="status-badge ${item.badgeClass}">${item.badge}</span>
+                <button type="button" class="fav-star-btn ${isFav ? 'is-fav' : ''}" data-fav-id="${item.id}" title="${isFav ? 'إزالة من المفضلة' : 'إضافة إلى المفضلة'}">
+                  ${isFav ? '★' : '☆'}
+                </button>
+              </div>
+            </div>
+
+            <div class="card-titles">
+              <div class="title-row">
+                <h2 class="card-title-ar ${discoverClass}" ${discoverAttr}>${item.titleAr}</h2>
+                <span class="card-title-en">${item.titleEn}</span>
+              </div>
+              ${repoSlugHTML}
+            </div>
+
+            <p class="card-desc">${item.description}</p>
+
+            <div class="tags-list">
+              ${item.tags.map((t) => `<span class="tag-chip">#${t}</span>`).join('')}
+            </div>
+          </div>
+
+          <div class="card-footer-layer">
+            <a
+              href="${item.url}"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-launch-name="${item.titleAr}"
+              data-accent="${item.accentHex}"
+              ${discoverAttr}
+              class="btn btn-launch ${discoverClass} ${item.isArchived ? 'archived-btn' : ''}"
+              style="${launchStyle}"
+            >
+              <span class="discover-text" data-discover-label="true">${item.isArchived ? 'فتح الأرشيف للقراءة فقط' : 'اكتشف وافتح الموقع مباشرة'}</span>
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" style="transform: rotate(180deg);">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+              </svg>
+            </a>
+            ${secondaryActionsHTML}
+          </div>
+        `;
+
+        // 3D Tilt & Spotlight Tracking on Mouse Move
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty('--mouse-x', x + 'px');
+          card.style.setProperty('--mouse-y', y + 'px');
+          const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -3.5;
+          const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 3.5;
+          card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0)';
+        });
+
+        fragment.appendChild(card);
+      });
+
+      grid.innerHTML = '';
+      grid.appendChild(fragment);
+    }
+
+    // 11. Event Delegation for Card Actions
+    document.addEventListener('click', (e) => {
+      const favBtn = e.target.closest('[data-fav-id]');
+      if (favBtn) {
+        const id = favBtn.getAttribute('data-fav-id');
+        const item = RESOURCES.find((r) => r.id === id);
+        if (appState.favorites.has(id)) {
+          appState.favorites.delete(id);
+          soundEngine.pop(440);
+          showToast('تمت الإزالة من المفضلة', item ? item.titleAr : '', '☆');
+        } else {
+          appState.favorites.add(id);
+          soundEngine.pop(780);
+          burstParticles(e.clientX, e.clientY, '#ffb703');
+          showToast('تمت الإضافة إلى المفضلة!', item ? item.titleAr : '', '⭐');
+        }
+        renderCards();
+        return;
+      }
+
+      const slugBtn = e.target.closest('[data-copy-slug]');
+      if (slugBtn) {
+        copyText(slugBtn.getAttribute('data-copy-slug'), 'تم نسخ معرف المستودع بنجاح!', e);
+        return;
+      }
+
+      const cloneBtn = e.target.closest('[data-clone-cmd]');
+      if (cloneBtn) {
+        copyText(cloneBtn.getAttribute('data-clone-cmd'), 'تم نسخ أمر الاستنساخ للطرفية!', e);
+        return;
+      }
+
+      const launchLink = e.target.closest('[data-launch-name]');
+      if (launchLink) {
+        const name = launchLink.getAttribute('data-launch-name');
+        const accent = launchLink.getAttribute('data-accent') || '#00f5d4';
+        soundEngine.chime();
+        burstParticles(e.clientX, e.clientY, accent);
+        showToast('جارٍ فتح ' + name, launchLink.getAttribute('href'), '🚀');
+      }
+    });
+
+    // 12. Search, Favorites Filter, Random Launcher & Keyboard Shortcuts
+    const searchInput = document.getElementById('search-input');
+    const clearSearchBtn = document.getElementById('clear-search-btn');
+
+    searchInput.addEventListener('input', (e) => {
+      appState.searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('visible', appState.searchQuery.length > 0);
+      renderCards();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      appState.searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.remove('visible');
+      soundEngine.pop(480);
+      renderCards();
+      searchInput.focus();
+    });
+
+    const favoritesFilterBtn = document.getElementById('favorites-filter-btn');
+    const favFilterIcon = document.getElementById('fav-filter-icon');
+
+    function syncFavoritesButtonUI() {
+      favoritesFilterBtn.classList.toggle('active', appState.onlyFavorites);
+      favFilterIcon.textContent = appState.onlyFavorites ? '★' : '☆';
+    }
+
+    favoritesFilterBtn.addEventListener('click', (e) => {
+      appState.onlyFavorites = !appState.onlyFavorites;
+      syncFavoritesButtonUI();
+      soundEngine.pop(appState.onlyFavorites ? 720 : 480);
+      if (appState.onlyFavorites) burstParticles(e.clientX, e.clientY, '#ffb703');
+      renderCards();
+    });
+
+    document.getElementById('reset-filters-btn').addEventListener('click', (e) => {
+      appState.activeCategory = 'all';
+      appState.searchQuery = '';
+      appState.onlyFavorites = false;
+      searchInput.value = '';
+      clearSearchBtn.classList.remove('visible');
+      syncFavoritesButtonUI();
+      soundEngine.pop(600);
+      burstParticles(e.clientX, e.clientY, '#00f5d4');
+      renderCategoryTabs();
+      renderCards();
+    });
+
+    function triggerSurpriseLaunch(coords) {
+      const pool = RESOURCES.filter((r) => !r.isArchived);
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      soundEngine.chime();
+      if (coords) burstParticles(coords.x, coords.y, '#ffb703');
+      showToast('مفاجأة اليوم: ' + pick.titleAr, pick.url, '🎲');
+      window.open(pick.url, '_blank', 'noopener,noreferrer');
+    }
+
+    document.getElementById('random-launch-btn').addEventListener('click', (e) => {
+      triggerSurpriseLaunch({ x: e.clientX, y: e.clientY });
+    });
+
+    document.getElementById('launch-category-btn').addEventListener('click', (e) => {
+      const topThree = getFilteredItems().slice(0, 3);
+      if (topThree.length === 0) return;
+      soundEngine.chime();
+      burstParticles(e.clientX, e.clientY, '#8b5cf6');
+      showToast('تم إطلاق أبرز ' + topThree.length + ' روابط في تبويبات جديدة', '', '⚡');
+      topThree.forEach((item) => window.open(item.url, '_blank', 'noopener,noreferrer'));
+    });
+
+    const soundToggleBtn = document.getElementById('sound-toggle-btn');
+    const soundIcon = document.getElementById('sound-icon');
+    const soundLabel = document.getElementById('sound-label');
+
+    soundToggleBtn.addEventListener('click', () => {
+      appState.soundEnabled = !appState.soundEnabled;
+      soundIcon.textContent = appState.soundEnabled ? '🔊' : '🔇';
+      soundLabel.textContent = appState.soundEnabled ? 'الصوت مفعل' : 'الصوت مكتوم';
+      if (appState.soundEnabled) soundEngine.pop(680);
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === '/' && document.activeElement !== searchInput) {
+        e.preventDefault();
+        searchInput.focus();
+        soundEngine.pop(640);
+      } else if (e.key === 'Escape' && document.activeElement === searchInput) {
+        searchInput.blur();
+      } else if (document.activeElement !== searchInput && (e.key === 'r' || e.key === 'R' || e.key === 'ق')) {
+        e.preventDefault();
+        triggerSurpriseLaunch({ x: window.innerWidth / 2, y: 110 });
+      } else if (document.activeElement !== searchInput && ['1', '2', '3', '4', '5', '6'].includes(e.key)) {
+        const idx = parseInt(e.key, 10) - 1;
+        if (CATEGORIES[idx]) {
+          appState.activeCategory = CATEGORIES[idx].id;
+          soundEngine.pop(520 + idx * 45);
+          renderCategoryTabs();
+          renderCards();
+        }
+      }
+    });
+
+    // 13. Lightweight Interactive Starfield Canvas
+    function initStarfield() {
+      const canvas = document.getElementById('starfield-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) return;
+
+      let width = (canvas.width = window.innerWidth);
+      let height = (canvas.height = window.innerHeight);
+      const mouse = { x: width / 2, y: height / 2 };
+
+      window.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+      });
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const colors = ['#00f5d4', '#8b5cf6', '#ff007f', '#ffb703', '#ffffff'];
+      const count = Math.min(75, Math.floor((width * height) / 18000));
+      const stars = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.32,
+        vy: (Math.random() - 0.5) * 0.32,
+        r: Math.random() * 1.7 + 0.6,
+        c: colors[Math.floor(Math.random() * colors.length)],
+      }));
+
+      function loop() {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          s.x += s.vx;
+          s.y += s.vy;
+          if (s.x < 0 || s.x > width) s.vx *= -1;
+          if (s.y < 0 || s.y > height) s.vy *= -1;
+
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fillStyle = s.c;
+          ctx.globalAlpha = 0.65;
+          ctx.fill();
+
+          const dx = s.x - mouse.x;
+          const dy = s.y - mouse.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 130) {
+            ctx.beginPath();
+            ctx.moveTo(s.x, s.y);
+            ctx.lineTo(mouse.x, mouse.y);
+            ctx.strokeStyle = '#00f5d4';
+            ctx.globalAlpha = (1 - dist / 130) * 0.2;
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+          }
+        }
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(loop);
+      }
+
+      loop();
+    }
+
+    // Immediate Render Execution
+    document.getElementById('total-resources-badge').textContent = RESOURCES.length;
+    renderCategoryTabs();
+    renderCards();
+    initStarfield();
+  </script>
+</body>
+</html>
