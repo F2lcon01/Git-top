@@ -1,0 +1,1 @@
+{ "name": "rasid-dev", "private": true, "type": "module", "dependencies": { "@sparticuz/chromium": "158.0.1", "axe-core": "4.14.1", "playwright-core": "1.66.1" } }
