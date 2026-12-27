@@ -1,0 +1,28 @@
+name: probe
+on: { push: { branches: [claude/probe] } }
+permissions: { contents: write }
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: api
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          mkdir -p /tmp/out; date -u > /tmp/out/date.txt; df -h / >> /tmp/out/date.txt; nproc >> /tmp/out/date.txt
+          V='X-GitHub-Api-Version: 2026-03-10'
+          for r in walidboulanouar/freefall ollama/ollama facebook/react jonathanmuller/NoModem; do echo "== $r"; gh api -i -H "$V" "repos/$r/stargazers/history?per_page=6"; echo; gh api -H "$V" "repos/$r/stargazers/count"; echo; done > /tmp/out/history.txt 2>&1 || true
+          gh api graphql -f query='{ rateLimit{cost remaining limit} repository(owner:"ollama",name:"ollama"){ stargazerCount stargazers(first:3,orderBy:{field:STARRED_AT,direction:DESC}){edges{starredAt}} latestRelease{tagName publishedAt isPrerelease} } }' > /tmp/out/graphql.txt 2>&1 || true
+          gh api 'search/repositories?q=created:>2026-12-01+stars:>300+archived:false&sort=stars&per_page=100' --jq '[.items[]|{n:.full_name,d:.description,s:.stargazers_count,f:.forks_count}]' > /tmp/out/repos.json 2>/tmp/out/err.txt || true
+          gh api rate_limit > /tmp/out/rate.json
+      - name: llm
+        continue-on-error: true
+        run: |
+          set -x
+          { curl -sSL https://api.github.com/repos/ggml-org/llama.cpp/releases/latest | jq -r '.tag_name, (.assets[].name|select(test("ubuntu")))'; curl -sS 'https://huggingface.co/api/models?search=Qwen3.5-4B-GGUF&limit=10' | jq -r '.[].id'; curl -sS 'https://huggingface.co/api/models?author=google&search=translategemma&limit=10' | jq -r '.[].id'; curl -sS 'https://huggingface.co/api/models?search=translategemma-4b-it-GGUF&limit=10' | jq -r '.[].id'; curl -sS 'https://huggingface.co/api/models?search=Hunyuan-MT-7B-GGUF&limit=6' | jq -r '.[].id';  curl -sS 'https://huggingface.co/api/models?search=gemma-4-E4B-it-GGUF&limit=6' | jq -r '.[].id'; } > /tmp/out/models.txt 2>&1
+      - name: save
+        if: always()
+        run: |
+          git config user.name radar-bot; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git checkout --orphan probe-out; git rm -rfq . ; cp /tmp/out/* .; git add -A; git commit -qm "probe [skip netlify]"; git push -f origin probe-out
