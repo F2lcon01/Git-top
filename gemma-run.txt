@@ -1,0 +1,24 @@
+85a896a047553e842f25297ee5b031d64ff30147d9c4af17b1e4b394cd1fab87  /tmp/m/m.gguf
+ready after 4s
+سطور عربية 40 مرفوضة 2 من 42
+took 195s
+3.08.871.431 I slot print_timing: id  0 | task 1192 |       total time =    4929.10 ms /    73 tokens
+3.08.871.433 I slot print_timing: id  0 | task 1192 |    graphs reused =       1013
+3.08.871.433 I slot print_timing: id  0 | task 1192 |   graph reallocs =          0    /     0        (same size) / (changed size)
+3.08.871.502 I slot      release: id  0 | task 1192 | stop processing: n_tokens = 505, truncated = 0
+3.08.876.981 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.787 (> 0.100 thold), f_keep = 0.865
+3.08.877.032 I slot launch_slot_: id  0 | task 1226 | processing task, is_child = 0
+3.14.279.473 I slot print_timing: id  0 | task 1226 | prompt eval time =    1256.36 ms /   122 tokens (   10.30 ms per token,    97.11 tokens per second)
+3.14.279.516 I slot print_timing: id  0 | task 1226 |        eval time =    4146.03 ms /    30 tokens (  142.97 ms per token,     6.99 tokens per second)
+3.14.279.518 I slot print_timing: id  0 | task 1226 |       total time =    5402.40 ms /   152 tokens
+3.14.279.520 I slot print_timing: id  0 | task 1226 |    graphs reused =       1041
+3.14.279.520 I slot print_timing: id  0 | task 1226 |   graph reallocs =          0    /     0        (same size) / (changed size)
+3.14.282.460 I slot      release: id  0 | task 1226 | stop processing: n_tokens = 584, truncated = 0
+3.14.285.284 I slot       select: id  0 | task -1 | selected slot by LCP similarity, f_sim_best = 0.920 (> 0.100 thold), f_keep = 0.748
+3.14.285.343 I slot launch_slot_: id  0 | task 1259 | processing task, is_child = 0
+3.18.487.482 I slot print_timing: id  0 | task 1259 | prompt eval time =     729.61 ms /    42 tokens (   17.37 ms per token,    57.56 tokens per second)
+3.18.487.522 I slot print_timing: id  0 | task 1259 |        eval time =    3472.47 ms /    26 tokens (  138.90 ms per token,     7.20 tokens per second)
+3.18.487.530 I slot print_timing: id  0 | task 1259 |       total time =    4202.08 ms /    68 tokens
+3.18.487.539 I slot print_timing: id  0 | task 1259 |    graphs reused =       1065
+3.18.487.545 I slot print_timing: id  0 | task 1259 |   graph reallocs =          0    /     0        (same size) / (changed size)
+3.18.491.068 I slot      release: id  0 | task 1259 | stop processing: n_tokens = 500, truncated = 0

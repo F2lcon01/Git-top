@@ -1,0 +1,12 @@
+[
+ {
+  "n": "armanlife/arman-vpn-client",
+  "d": "Unofficial Firefox VPN client for Android, Windows, macOS, and Linux. Works with your Mozilla account.",
+  "raw": "تطبيق VPN غير رسمي لمتصفح Firefox يعمل على أنظمة Android وWindows وmacOS وLinux."
+ },
+ {
+  "n": "lymvista/DeskDive",
+  "d": "Native Rust alternative to OpenAI Skydive (<= 21 MiB) for Linux, macOS & Windows. <6 ms capture, instant takeover, zero telemetry, any model + MCP.",
+  "raw": "تطبيق بديل لـ OpenAI Skydive بلغة Rust يعمل على أنظمة Linux وmacOS وWindows."
+ }
+]
