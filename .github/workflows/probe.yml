@@ -1,0 +1,40 @@
+name: probe
+on: { push: { branches: [claude/probe] } }
+permissions: { contents: write }
+jobs:
+  llm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { id: gemma, repo: unsloth/gemma-4-E4B-it-GGUF, f: gemma-4-E4B-it-Q4_K_M.gguf }
+          - { id: qwen, repo: unsloth/Qwen3.5-4B-GGUF, f: Qwen3.5-4B-Q4_K_M.gguf }
+          - { id: qwen9, repo: unsloth/Qwen3.5-9B-GGUF, f: Qwen3.5-9B-Q4_K_M.gguf }
+    steps:
+      - uses: actions/checkout@v5
+      - name: run
+        env: { ID: "${{ matrix.id }}", R: "${{ matrix.repo }}", F: "${{ matrix.f }}" }
+        run: |
+          set +e; mkdir -p /tmp/out /tmp/m
+          curl -sSL -o /tmp/m/m.gguf "https://huggingface.co/$R/resolve/main/$F"; sha256sum /tmp/m/m.gguf > /tmp/out/$ID-run.txt
+          docker run -d --name llm -p 127.0.0.1:8080:8080 -v /tmp/m:/m:ro ghcr.io/ggml-org/llama.cpp:server -m /m/m.gguf --host 0.0.0.0 -c 4096 -t 4 --jinja
+          s=$(date +%s); for i in $(seq 90); do curl -sf http://127.0.0.1:8080/health && break; sleep 2; done
+          echo "ready after $(( $(date +%s)-s ))s" >> /tmp/out/$ID-run.txt; s=$(date +%s)
+          timeout 1200 node collector/arabic.mjs todo.json /tmp/out/$ID.json 18 >> /tmp/out/$ID-run.txt 2>&1
+          echo "took $(( $(date +%s)-s ))s" >> /tmp/out/$ID-run.txt; docker logs llm 2>&1 | tail -20 >> /tmp/out/$ID-run.txt
+      - uses: actions/upload-artifact@v5
+        if: always()
+        with: { name: "${{ matrix.id }}", path: /tmp/out }
+  save:
+    needs: llm
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with: { path: /tmp/all, merge-multiple: true }
+      - run: |
+          git config user.name radar-bot; git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git checkout --orphan probe-out; git rm -rfq . ; cp /tmp/all/* .; git add -A; git commit -qm "probe [skip netlify]"; git push -f origin probe-out
