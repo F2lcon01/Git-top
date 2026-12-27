@@ -17,7 +17,7 @@ jobs:
       - name: run
         env: { ID: "${{ matrix.id }}", R: "${{ matrix.repo }}" }
         run: |
-          mkdir -p /tmp/out /tmp/m
+          exec > >(tee /tmp/run.txt) 2>&1; set -x; set +e; mkdir -p /tmp/out /tmp/m; trap 'cp /tmp/run.txt /tmp/out/$ID-run.txt' EXIT
           curl -sS "https://huggingface.co/api/models/$R/tree/main" | jq -r '.[]|"\(.path) \(.size) \(.lfs.oid // "")"' > /tmp/out/$ID-files.txt
           curl -sS "https://huggingface.co/api/models/$R" | jq '{lic:.cardData.license,sha:.sha,base:.cardData.base_model}' > /tmp/out/$ID-lic.txt
           F=$(grep -oE '^\S*Q4_K_M\.gguf' /tmp/out/$ID-files.txt | head -1); echo "$F" >> /tmp/out/$ID-lic.txt
@@ -29,6 +29,7 @@ jobs:
           timeout 1200 node probe.mjs $ID || true
           docker logs l 2>&1 | tail -30 > /tmp/out/$ID-log.txt
       - uses: actions/upload-artifact@v4
+        if: always()
         with: { name: "${{ matrix.id }}", path: /tmp/out }
   save:
     needs: llm
