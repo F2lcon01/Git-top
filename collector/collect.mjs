@@ -140,6 +140,7 @@ for (const k of Object.keys(repos)) if (!repos[k].w.length) { delete repos[k]; f
 if (lists.new.all.length < 10) throw new Error('القائمة قصيرة على غير العادة، نبقي السابقة');
 const out = { v: 1, t: new Date(NOW).toISOString(), day: new Date(Math.min(...Object.keys(repos).map((k) => S.hist[k].day)) * DAY).toISOString().slice(0, 10), watching: ids.length, hidden: Object.values(hidden).reduce((a, b) => a + b, 0), lists, repos };
 fs.writeFileSync(path.join(DIR, 'radar.json'), JSON.stringify(out));
+const top = [...lists.up7.all.slice(0, 25), ...lists.new.all.slice(0, 25), ...lists.up1.all.slice(0, 25)]; todo.sort((a, b) => (top.includes(b.id) - top.includes(a.id)));
 fs.writeFileSync(path.join(DIR, 'todo.json'), JSON.stringify(todo));
 fs.writeFileSync(path.join(DIR, 'gate.json'), JSON.stringify({ t: out.t, new30: hidden, candidates: gated }, null, 1));
 
