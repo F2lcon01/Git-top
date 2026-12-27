@@ -1,0 +1,83 @@
+# الراصد: كل 3 ساعات يجمع القوائم ويحفظها في فرع data. لا ينشر الموقع ولا يلمس main.
+name: radar
+on:
+  schedule: [{ cron: '17 */3 * * *' }]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['collector/**', '.github/workflows/radar.yml']
+concurrency: { group: radar, cancel-in-progress: false }
+permissions: {}
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    permissions: { contents: read }
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with: { node-version: 24 }
+      - name: الذاكرة السابقة
+        run: |
+          # أول تشغيل فقط يبدأ فارغاً. أي تعذر آخر يوقف التشغيل حتى لا تُمسح الذاكرة
+          mkdir -p data; code=0; git ls-remote --exit-code "https://github.com/$GITHUB_REPOSITORY" refs/heads/data > /dev/null || code=$?
+          if [ $code = 0 ]; then git clone -q --depth 1 --branch data "https://github.com/$GITHUB_REPOSITORY" old; cp old/state.json.gz old/radar.json data/; elif [ $code != 2 ]; then exit 1; fi
+      - name: الجمع
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: node collector/collect.mjs data
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        with: { name: data, path: data, retention-days: 3 }
+  # السطر العربي: نموذج مفتوح (Apache-2.0) يعمل هنا بلا مفتاح ولا صلاحيات. إن تعطل تُنشر القوائم بدونه.
+  arabic:
+    needs: [collect]
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    continue-on-error: true
+    permissions: { contents: read }
+    env:
+      MODEL: https://huggingface.co/unsloth/gemma-4-E4B-it-GGUF/resolve/bfc15c382204943c3a8fff0c750b94ae2364d7a3/gemma-4-E4B-it-Q4_K_M.gguf
+      SHA: 85a896a047553e842f25297ee5b031d64ff30147d9c4af17b1e4b394cd1fab87
+      ENGINE: ghcr.io/ggml-org/llama.cpp@sha256:997afcc08f53e946733e60c3677171103c47cd0d588b68375f30eca3978a5647
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with: { name: data, path: data }
+      - id: need
+        run: echo "n=$(jq length data/todo.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        if: steps.need.outputs.n != '0'
+        with: { path: model, key: gemma-4-e4b-q4-1 }
+      - if: steps.need.outputs.n != '0'
+        run: |
+          mkdir -p model; [ -f model/m.gguf ] || curl -fsSL --retry 3 -o model/m.gguf "$MODEL"
+          echo "$SHA  model/m.gguf" | sha256sum -c -
+          docker run -d --name llm --cap-drop ALL -p 127.0.0.1:8080:8080 -v "$PWD/model:/m:ro" "$ENGINE" -m /m/m.gguf --host 0.0.0.0 -c 4096 -t 4 --jinja
+          for i in $(seq 60); do curl -sf http://127.0.0.1:8080/health && break; sleep 2; done; curl -sf http://127.0.0.1:8080/health
+          mkdir out; node collector/arabic.mjs data/todo.json out/ar.json 28
+      - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        if: steps.need.outputs.n != '0'
+        with: { name: arabic, path: out, retention-days: 3 }
+  publish:
+    needs: [collect, arabic]
+    if: ${{ !cancelled() && needs.collect.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: write, actions: write }
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with: { name: data, path: /tmp/data }
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        continue-on-error: true
+        with: { name: arabic, path: /tmp/arabic }
+      - run: node collector/merge.mjs /tmp/data /tmp/arabic/ar.json; cp /tmp/arabic/ar-rejected.json /tmp/data/ 2>/dev/null || true
+      - name: حفظ في فرع data
+        run: |
+          cd /tmp/data; rm -f todo.json; cp "$GITHUB_WORKSPACE/collector/data-readme.md" README.md
+          git init -q -b data; git config user.name 'radar'; git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A; git commit -qm "قوائم $(date -u +%FT%H:%MZ) [skip netlify]"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" data
+      - name: يبقي الجدولة شغالة
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/radar.yml/enable" || true

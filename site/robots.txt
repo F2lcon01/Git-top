@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://git-toop.netlify.app/sitemap.xml
