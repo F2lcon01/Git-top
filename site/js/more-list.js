@@ -4,8 +4,8 @@
   apps: [
     { id: 'taqwim', name: 'تقويم يمناك', en: 'Yumnak Calendar', say: 'هجري وميلادي، مواعيد وصلاة وأذكار', sayEn: 'Hijri and Gregorian dates, prayer times, adhkar', url: 'https://sa-cal.netlify.app/', img: 'img/more/taqwim.webp' },
     { id: 'dawam', name: 'دوام AI', en: 'Dawam AI', say: 'جدول ورديتك وإجازاتك لسنة كاملة', sayEn: 'Your shifts and days off for the whole year', url: 'https://dawamai.netlify.app/', img: 'img/more/dawam.webp' },
-    { id: 'hifz', name: 'بلا حفظ', en: 'Bila Hifz', say: 'راسل أي رقم في واتساب بدون ما تحفظه', sayEn: 'Message any WhatsApp number without saving it', url: 'https://f2lcon01.github.io/Generate-WhatsApp-link/', img: 'img/more/hifz.webp' },
-    { id: 'neon', name: 'حاسبة النيون', en: 'Neon Calculator', say: 'حاسبة وأدوات للضريبة والخصم والعملات', sayEn: 'Calculator with VAT, discount and currency tools', url: 'https://f2lcon01.github.io/Percentage/', img: 'img/more/neon.webp' },
+    { id: 'hifz', name: 'بلا حفظ', en: 'Bila Hifz', say: 'راسل أي رقم في واتساب بدون ما تحفظه', sayEn: 'Message any WhatsApp number without saving it', url: 'https://bilahifz.netlify.app/', img: 'img/more/hifz.webp' },
+    { id: 'neon', name: 'حاسبة النيون', en: 'Neon Calculator', say: 'حاسبة وأدوات للضريبة والخصم والعملات', sayEn: 'Calculator with VAT, discount and currency tools', url: 'https://neon-hasiba.netlify.app/', img: 'img/more/neon.webp' },
   ],
   accounts: [
     { id: 'x', name: 'إكس', en: 'X', handle: '@01Blob', url: 'https://x.com/01Blob', d: 'M4 5.5h16v10.5h-9l-4.5 3.5v-3.5H4zM8 9.3h8M8 12.3h5' },
